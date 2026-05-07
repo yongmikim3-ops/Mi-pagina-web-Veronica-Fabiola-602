@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tetris 3D - Verónica Fabiola</title>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.167.1/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.167.1/examples/js/controls/OrbitControls.js"></script>
+  <link rel="stylesheet" href="game-style.css">
+</head>
+<body>
+  <div id="ui">
+    <h1>🧱 Tetris 3D</h1>
+    <div id="info">
+      <div>Puntuación: <span id="score">0</span></div>
+      <div>Líneas: <span id="lines">0</span></div>
+      <div>Nivel: <span id="level">1</span></div>
+      <div>Siguiente: </div>
+    </div>
+    <div id="controls">
+      <p>← → ↓: Mover | ↑: Rotar | Espacio: Bajar rápido | P: Pausa</p>
+      <button id="startBtn">Iniciar Juego</button>
+      <button id="pauseBtn" disabled>Pausar</button>
+    </div>
+  </div>
+  <canvas id="gameCanvas"></canvas>
+  <script src="game-script.js"></script>
+</body>
+</html>

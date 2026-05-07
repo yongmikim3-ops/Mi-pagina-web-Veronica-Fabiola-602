@@ -1,6 +1,6 @@
 /* Encabezado */
 header {
-  background-color: #013472;
+  background-color: #004aa5;
   color: #ffffff;
   text-align: center;
   padding: 20px;
@@ -243,7 +243,7 @@ h2 {
 
 .typewriter {
   overflow: hidden;
-  border-right: .15em solid #013472;
+  border-right: .15em solid #7fdfff;
   white-space: nowrap;
   animation: typing 3s steps(30, end), blink .75s step-end infinite;
 }
@@ -254,7 +254,7 @@ h2 {
 }
 
 @keyframes blink {
-  from, to { border-color: transparent }
+  from, to { border-color: blueviolet }
   50% { border-color: #013472; }
 }
 
@@ -268,3 +268,360 @@ h2 {
   50% { transform: translateY(-8px); }
 }
 
+
+
+button{
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: rgb(255, 144, 249);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.1s, background-color 0.3s;
+}
+
+button:active{
+  transform: scale(0.95);
+  background-color: #0a0679;
+}
+
+
+.whatsapp-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  z-index: 1000;
+}
+
+.whatsapp-btn img {
+  width: 100%;
+  height: auto;
+}
+
+
+
+
+  /* Botón de WhatsApp con efectos */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  z-index: 1000;
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Suaviza el movimiento */
+  border-radius: 50%;
+}
+
+/* Efecto al pasar el mouse */
+.whatsapp-btn:hover {
+  transform: scale(1.1); /* Agranda el botón un 10% */
+  box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.3); /* Añade una sombra más profunda */
+}
+
+.whatsapp-btn img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Estilos para mensajes toggle */
+.mensaje {
+  margin: 10px 0;
+  padding: 15px;
+  background: linear-gradient(135deg, rgba(249, 163, 201, 0.2), rgba(69, 231, 237, 0.2));
+  border-radius: 12px;
+  border-left: 5px solid var(--accent-pink);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  max-height: 0;
+  overflow: hidden;
+}
+
+.mensaje.visible {
+  opacity: 1;
+  transform: translateY(0);
+  max-height: 200px;
+  padding: 15px;
+}
+
+.mensaje.hidden {
+  opacity: 0;
+  transform: translateY(-20px);
+  max-height: 0;
+  padding: 0 15px;
+}
+
+/* Video contenedor responsive en PEC */
+#pec-video.visible {
+  max-height: 800px; /* evita que se recorte el iframe */
+}
+
+/* Asegura que el iframe se vea completo al expandirse */
+#pec-video {
+  overflow: hidden;
+}
+
+/* Cuando #pec-video es un toggle .mensaje, sobrescribimos su max-height */
+#pec-video.mensaje.visible {
+  max-height: 800px !important;
+}
+
+
+
+.video-wrapper {
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 8px;
+}
+
+/* Estilos para Galería/Carrusel - Tema pet care glassmorphism */
+.gallery-section {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 30px;
+  margin: 20px 0;
+  box-shadow: var(--shadow-soft);
+  border: 1px solid rgba(255,255,255,0.3);
+  animation: slideUp 1s ease-out 0.5s both;
+  text-align: center;
+}
+
+.gallery-section h2 {
+  margin-bottom: 10px;
+}
+
+.gallery-section p {
+  color: #013472;
+  font-size: 1.1em;
+  margin-bottom: 20px;
+}
+
+.carousel-container {
+  position: relative;
+  max-width: 700px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: var(--shadow-glow);
+}
+
+.carousel {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  height: 400px;
+}
+
+.slides {
+  display: flex;
+  width: 500%; /* 5 slides */
+}
+
+.slide {
+  min-width: 100%;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-bg);
+}
+
+.slide img {
+  width: 90%;
+  max-height: 350px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  transition: transform 0.4s ease;
+}
+
+.slide img:hover {
+  transform: scale(1.02);
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(229, 82, 196, 0.8);
+  color: white;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  z-index: 10;
+}
+
+.carousel-btn:hover {
+  background: var(--accent-pink);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: var(--shadow-glow);
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+.carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(69, 231, 237, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+
+.indicator.active,
+.indicator:hover {
+  background: var(--accent-pink);
+  transform: scale(1.2);
+  box-shadow: 0 0 10px var(--accent-pink);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .carousel,
+  .slide,
+  .slides {
+    height: 300px;
+  }
+  
+  .slide img {
+    max-height: 250px;
+  }
+  
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+}
+
+/* ==========================
+   FAQ + Formularios
+   ========================== */
+
+.faq-form-section {
+  margin-top: 20px;
+}
+
+.subtitle {
+  color: #013472;
+  opacity: 0.9;
+  margin-top: -10px;
+  margin-bottom: 20px;
+}
+
+.accordion {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.accordion-btn {
+  text-align: left;
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(229, 82, 196, 0.16);
+  border: 2px solid rgba(1, 52, 114, 0.15);
+  color: #013472;
+  border-radius: 14px;
+  font-weight: 700;
+  transition: transform 0.15s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.accordion-btn:hover {
+  background: rgba(229, 82, 196, 0.24);
+  box-shadow: 0 0 16px rgba(229, 82, 196, 0.25);
+}
+
+.form-card {
+  padding: 18px;
+}
+
+.contacto-card {
+  margin-top: 18px;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+/* Formularios */
+form label {
+  display: block;
+  margin-top: 12px;
+  margin-bottom: 6px;
+  font-weight: 700;
+  color: #013472;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(1, 52, 114, 0.2);
+  background: rgba(255,255,255,0.8);
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: rgba(230, 82, 196, 0.65);
+  box-shadow: 0 0 0 3px rgba(230, 82, 196, 0.15);
+}
+
+.radio-row {
+  display: flex;
+  gap: 18px;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.help {
+  margin-top: 6px;
+  font-size: 0.9em;
+  color: #013472;
+  opacity: 0.85;
+}
+
+.pets-hidden {
+  display: none;
+}
+
+.form-mensaje {
+  margin-top: 10px;
+}
